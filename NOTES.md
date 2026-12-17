@@ -69,10 +69,12 @@ Winner: V10.
   exact-tie break).
 - `entry.jpg`: 1024×1024, 290,171 bytes,
   sha256 621a0b5283c7e88658c7cd2f03d8e3035d5ab61db3f610a1b78c3173644e033d.
-- `main.py` embeds those exact bytes as base64 (self-contained in the
-  sandbox), validates size cap, JPEG markers, SOF dimensions and the
-  sha256 pin, then writes `/output/entry.png` atomically with a
-  read-back check; falls back to `./output/` locally.
+- `main.py` reads `entry.jpg` beside it, validates size cap, JPEG
+  markers, SOF dimensions and the sha256 pin, then writes
+  `/output/entry.png` atomically with a read-back check; falls back
+  to `./output/` locally. (First version embedded the bytes as
+  base64; replaced after the kit check showed embedded data lines
+  do not count as authored code.)
 - Verified locally with `python3 -P -s main.py`: output is JPEG
   1024×1024, 290,171 bytes, byte-identical to `entry.jpg`.
 
